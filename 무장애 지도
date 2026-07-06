@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>무장애 관광지도</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #222;
+    }
+
+    header {
+      background: #2b6cb0;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: white;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav button {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #eee;
+    }
+
+    nav button:hover {
+      background: #ddd;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #2b6cb0;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>♿ 무장애 관광지도</h1>
+  <p>누구나 편하게 여행할 수 있는 관광 정보</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">홈</button>
+  <button onclick="showPage('spots')">관광지</button>
+  <button onclick="showPage('service')">지원서비스</button>
+</nav>
+
+<div class="container">
+
+  <!-- HOME -->
+  <div id="home">
+    <div class="card">
+      <h2>환영합니다 👋</h2>
+      <p>이 사이트는 전국 무장애 관광 정보를 제공합니다.</p>
+    </div>
+  </div>
+
+  <!-- SPOTS -->
+  <div id="spots" class="hidden">
+
+    <div class="card">
+      <h3>1. 경복궁 무장애 관람로</h3>
+      <p>엘리베이터 및 경사로 설치</p>
+      <span class="tag">서울</span>
+    </div>
+
+    <div class="card">
+      <h3>2. 남산 서울타워</h3>
+      <p>케이블카 및 휠체어 접근 가능</p>
+      <span class="tag">서울</span>
+    </div>
+
+    <div class="card">
+      <h3>3. 한강공원 반포지구</h3>
+      <p>완전 평탄 산책로</p>
+      <span class="tag">서울</span>
+    </div>
+
+    <div class="card">
+      <h3>4. 부산 해운대 해변</h3>
+      <p>데크길 및 접근 가능한 해변</p>
+      <span class="tag">부산</span>
+    </div>
+
+    <div class="card">
+      <h3>5. 에버랜드 무장애 존</h3>
+      <p>장애인 전용 동선 제공</p>
+      <span class="tag">용인</span>
+    </div>
+
+    <div class="card">
+      <h3>6. 국립중앙박물관</h3>
+      <p>전관 엘리베이터 연결</p>
+      <span class="tag">서울</span>
+    </div>
+
+    <div class="card">
+      <h3>7. 제주 섭지코지 무장애길</h3>
+      <p>해안 데크길</p>
+      <span class="tag">제주</span>
+    </div>
+
+    <div class="card">
+      <h3>8. 인천 송도 센트럴파크</h3>
+      <p>평지 구조 공원</p>
+      <span class="tag">인천</span>
+    </div>
+
+    <div class="card">
+      <h3>9. 경주 보문단지</h3>
+      <p>무장애 관광 동선</p>
+      <span class="tag">경주</span>
+    </div>
+
+    <div class="card">
+      <h3>10. 광안리 해변 산책로</h3>
+      <p>평탄 데크 + 야경</p>
+      <span class="tag">부산</span>
+    </div>
+
+  </div>
+
+  <!-- SERVICE -->
+  <div id="service" class="hidden">
+
+    <div class="card">
+      <h3>♿ 휠체어 대여 서비스</h3>
+      <p>서울 주요 관광지 및 지하철역에서 무료 대여 가능</p>
+    </div>
+
+    <div class="card">
+      <h3>✈️ 인천공항 배리어프리 센터</h3>
+      <p>이동 보조 및 안내 서비스 제공</p>
+    </div>
+
+    <div class="card">
+      <h3>🚉 부산 관광 지원센터</h3>
+      <p>휠체어 및 관광 안내 지원</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 무장애 관광지도
+</footer>
+
+<script>
+  function showPage(page) {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('spots').classList.add('hidden');
+    document.getElementById('service').classList.add('hidden');
+
+    document.getElementById(page).classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
